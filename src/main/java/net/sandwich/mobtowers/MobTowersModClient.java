@@ -10,11 +10,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.sandwich.mobtowers.block.entity.ModBlockEntities;
 import net.sandwich.mobtowers.block.entity.renderer.MonsterFlameEntityRenderer;
+import net.sandwich.mobtowers.mobregion.MobRegionColorManager;
 import net.sandwich.mobtowers.particle.ModParticles;
 import net.sandwich.mobtowers.particle.custom.MonsterSpawnFlameParticle;
 import net.sandwich.mobtowers.particle.custom.TowerFlameParticle;
@@ -73,6 +75,11 @@ public class MobTowersModClient {
 		event.registerLayerDefinition(MF_FLAME, MonsterFlameEntityRenderer::createFlameLayer);
 		event.registerLayerDefinition(MF_LOWER_JAW, MonsterFlameEntityRenderer::createLowerJawLayer);
 		event.registerLayerDefinition(MF_UPPER_JAW, MonsterFlameEntityRenderer::createUpperJawLayer);
+	}
+
+	@SubscribeEvent
+	public static void addClientReloadListeners(RegisterClientReloadListenersEvent event) {
+		event.registerReloadListener(MobRegionColorManager.INSTANCE);
 	}
 
 

@@ -13,26 +13,15 @@ import net.sandwich.mobtowers.voronoi.CellCenter;
 
 public class MobRegion {
 
-	private static int[] cellColors = {
-	//  XXAARRGGBB
-		0xFFA4D04F,
-		0xFF83FDD9,
-		0xFFBBFD3D,
-		0xFFC7FDBE,
-		0xFFFDF33D,
-		0xFF01F3C6,
-		0xFF3FE593,
-		0xFFFDBE3D,
-		0xFF73ED4D
-	};
-
-	// CLIENT ONLY
+	public static final int FALLBACK_COLOR = 0xFFFF00FF;
 
 	public static int getMobRegionColor(BlockPos blockPos) {
 		return getMobRegionColor(new ChunkPos(blockPos));
 	}
 
 	public static int getMobRegionColor(ChunkPos chunkPos) {
+		if (MobRegionColorManager.INSTANCE.getColors().isEmpty()) return FALLBACK_COLOR;
+
 		CellCenter center = getMobRegionCell(chunkPos);
 
 		//if (center.x == chunkPos.x && center.z == chunkPos.z) { // for marking centers
@@ -40,8 +29,8 @@ public class MobRegion {
 		//}
 
 		int colorIndex = Math.floorMod(center.gridX, 3) + Math.floorMod(center.gridZ, 3) * 3;
-		colorIndex = Math.min(colorIndex, cellColors.length - 1); // make sure we dont go over
-		return cellColors[colorIndex];
+		colorIndex = Math.min(colorIndex, MobRegionColorManager.INSTANCE.getColors().size() - 1); // make sure we dont go over
+		return MobRegionColorManager.INSTANCE.getColors().get(colorIndex);
 	}
 
 	// ====
